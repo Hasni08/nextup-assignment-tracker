@@ -55,6 +55,41 @@ A second, unanticipated friction appeared in testing: students are often told ab
 
 **A daily check, not a notification firehose.** One in-app prompt — "look at GCR for anything new, and add it as a task" — with a *Nothing new today* button. It was the most successful feature in testing: 4 of 4 completed it unaided, median **18 seconds**, mean ease score **6.75/7**.
 
+## Alternatives we considered
+
+Every requirement had more than one defensible answer. Below is the divergence set we worked through: **what shipped**, and what we rejected, with the cost that decided it. The rejections cluster around four costs — scanability, accessibility, data we cannot honestly verify, and scope a single-file prototype cannot carry.
+
+**R1 · Deadline, weight and effort together — shipped: one list with all three factors per row, plus a switchable ranking rule.** Rules are *Balanced*, *Deadline*, *Grade weight* and *Effort*, because participants did not share a rule.
+
+- *Weighted slider* — the student tunes how much each factor matters. Rejected: a continuous slider implies a precision the ranking does not have, is the weakest control for keyboard and low-vision users, and produces a different rule for every position. Four named rules say the same thing and can be tested.
+- *Bubble map* — deadline on one axis, weight on the other, effort as radius. Rejected: it reads as a scatter plot, not a plan; ordering by area is hard to judge and impossible to read with a screen reader.
+- *Triage swipe cards* ("do now / later / drop"). Rejected: swipe-only contradicts R5, and *drop* is a destructive judgement that needs a confirmation, not a gesture.
+- *Course dashboard* — one card per course, weakest course first. The habit behind it (P05-Q8) is real, but a per-course view answers "what is hardest", not "what do I do next", and it hides collisions between courses.
+
+**R2/R3 · Re-planning after a moved deadline — shipped: change-first review, nothing applied silently.** Affected tasks only, Before → After, a *due within three days* warning, *Accept new date* or *Keep old date*, both reversible.
+
+- *Personal buffer deadlines* — the manual habit P01-Q9 describes. We kept the intent, not the mechanism: the review warns when a new date lands close to another task instead of quietly maintaining a second date per task the student has to remember.
+- *Deadline reliability layer* — how firm each date is, plus a safe start date. Rejected: it needs a confidence signal no LMS exposes; a wrong *firm* label is worse than no label.
+- *Drag-to-preview what-if* — strongest next candidate, deferred: precise dragging is the weakest input for the participants who needed the most help, and preview-then-commit doubles the state that has to stay truthful.
+- *Re-rank automatically on change* — rejected outright. It is the failure the review screen exists to prevent, and the one R3 measures trust against.
+
+**Effort · Underestimation and its spillover — shipped: effort is one of the three factors, and a blank effort is excluded, never guessed.**
+
+- *Workload timeline* — tasks as bars per day with overloaded days flagged. Deferred: it needs a week-scale view the phone-first reading path cannot show without a new navigation level, and the same arithmetic is already visible in the ranking.
+- *Estimate calibrator* — planned against actual time, reported back as a personal bias. Rejected: it needs multi-week retention and storage, and one tracked estimate is not evidence.
+- *Split-before-estimate, halfway check-in, protected slack* — each adds a step to a flow whose entire win was 18 seconds. Better as a v2 mode than as the default path.
+
+**R3/R4 · Getting work in without manual effort — shipped: capture-first (name and due date only) and one daily check.**
+
+- *Forwarded-email inbox, browser button, calendar feed, lock-screen widget, chat bot* — rejected as one group. Each needs an account, a third-party integration or a backend, and each adds a place where the plan can silently disagree with the source of truth. They are the right answer for a product; here they would have replaced the thing under test with an integration we could not verify.
+
+**R5 · Accessibility and language — shipped: English, full RTL Urdu and Roman Urdu; three text sizes; high-contrast mode; reduced-motion support.**
+
+- *Icon-plus-word labels* — half adopted: every factor icon accompanies a plain word, never replaces it.
+- *Voice in and out* — rejected: recognition accuracy in Urdu is uneven, and a misheard due date is a silent data error that the review flow would then present as fact.
+- *Focus mode* — not a separate mode: the large-text, high-contrast and reduced-motion settings already compose into it, and a fourth mode adds a state the student must understand before they can benefit.
+- *Bilingual chat planner* — rejected with the rest of the integration layer: it reproduces the language coverage the interface already has, at the cost of an unverifiable channel.
+
 ---
 
 ## How we evaluated it
