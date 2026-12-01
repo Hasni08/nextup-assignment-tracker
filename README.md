@@ -2,11 +2,20 @@
 
 **A student planner that tells you what to do next — and what changed when a deadline moves.**
 
-Built as the CS3014 *Applied HCI* course project (Team 14) at FAST-NUCES Islamabad. The D4 prototype was evaluated with nine real students across two rounds of think-aloud testing; **the build in this repository is the D6 submission, with the five fixes that testing produced already applied.**
+Built as the CS3014 *Applied HCI* course project (Team 14) at FAST-NUCES Islamabad, end to end: ten discovery interviews, an affinity wall, three personas, a requirements set, five candidate designs, and a prototype evaluated in two rounds of think-aloud testing. **The build in this repository is the D6 submission, with the five fixes that testing produced already applied.**
 
-This repository is not a coding sample. It is a design case study: the problem framing, requirements, expert evaluation, user testing and the redesign that followed. The artefact itself is a single self-contained `index.html` with no build step and no backend.
+This repository is not a coding sample. It is a design case study: how the problem was framed, what the evidence could and could not support, what was built and what was rejected, how it was evaluated, and what changed as a result. The artefact itself is a single self-contained `index.html` with no build step and no backend.
 
 **Team 14:** Huzaifa Mohammad · Hassan Javaid · Inam ul Haq
+
+| Stage | What it produced | Where it is below |
+|:--|:--|:--|
+| D1A / D1B | Research question, piloted protocol, ten interviews | [How we found out](#how-we-found-out-d1) |
+| D2 | Affinity wall, personas, journey map, task analysis, requirements | [Who we designed for](#who-we-designed-for) · [Requirements](#requirements-d2) |
+| D3 | Five candidate designs, two combined into the build | [Alternatives we considered](#alternatives-we-considered) |
+| D4 | The interactive prototype | [Design decisions](#design-decisions) |
+| D5 | Expert inspection and nine-participant testing | [How we evaluated it](#how-we-evaluated-it) |
+| D6 | This build, with the five fixes applied | [What changed](#what-changed-d5--d6) |
 
 ![Next-Up Plan in use — ranking, the score behind it, a moved deadline, and the review screen](docs/nextup.gif)
 
@@ -23,25 +32,96 @@ Two properties of student work made existing planners fail our participants:
 - **Plans are pipelines, not bags.** Work on one task changes what is sensible next. A to-do list sorted by date cannot answer "what should I do in the next two hours?"
 - **Deadlines are not authoritative.** Instructors move them, often late, sometimes with no clear replacement date. A planner that silently rewrites your week removes your ability to plan around the change.
 
+The point-of-view statement we carried from discovery into design (D2), left word for word as it was synthesised:
+
+> **University students juggling overlapping deadlines** need to **see deadline, grade weight and effort for their tasks together** in order to **decide what comes next**, because **they decide what to do next with several different rules, and many hold more than one at once.**
+
+A second POV came from the effort cluster: students need a realistic sense of their workload before committing time, and room when a task overruns, because they misjudge how long work takes and the miss spreads onto other work.
+
 The measured consequence, from our testing (D5): after a deadline moved, **only 4 of 9 participants could re-plan without help** — 44% against a 90% requirement target.
 
 A second, unanticipated friction appeared in testing: students are often told about an assignment *before* its grade weight or effort estimate is announced. A form that refuses to save without those numbers stops the only moment the student is paying attention.
 
+## How we found out (D1)
+
+**Research question.** *How do university students currently prioritize and adjust their study plans when multiple academic deadlines overlap or their workload changes?* It deliberately asks about existing behaviour, not about wanting an app.
+
+**Method.** Ten undergraduates, P01–P10 (five in the first round, five in an addendum), one semi-structured interview each, 15–20 minutes, purposive sampling with convenience recruitment through class networks, anonymised to participant codes. Answers were short written responses and follow-ups were not possible — a limit we carried into the analysis rather than smoothed over. These ten are the discovery sample; the nine people who tested the prototype in D5 are a separate group.
+
+**The protocol was piloted before it was used** (17 September 2026, a third-year student outside the team), and the pilot changed three things: the deadline-change question was ambiguous about *who* moved the date, so it was reworded to say instructor-initiated; two questions overlapped and were reordered with a bridging line; and a soft time check was added after the third core question because the walkthrough answer overran. This is the first iteration in the project, and it happened before any design existed.
+
+**Affinity wall.** Five clusters, with every claim carrying the note IDs behind it:
+
+| Cluster | What it says | Need it produced | Notes |
+|:--|:--|:--|:--|
+| **A · Order of work is a personal mix** | 26 notes, and five participants hold more than one rule at once | See deadline, weight and effort together | 10 deadline-first, 6 weight-first, 10 long-or-hard-first; P01, P05, P08, P09 and P10 appear under more than one |
+| **B · Deadlines move** | Extensions are common enough that a deadline is treated as provisional | Know how firm a deadline is; re-plan without starting over | 9 notes on extensions (P02-Q6a/b, P03-Q6, P04-Q6, P05-Q6, P07-#6, P08-#8a, P09-#6, P10-#6a) |
+| **C · Effort is underestimated** | Duration is misjudged, and the miss spreads onto other work | Realistic workload before committing; room for an overrun | 3 notes on underestimation, 7 on the cascade; six participants |
+| **D · Tracking is scattered** | All ten track deadlines, in different places | One trusted view with minimal re-entry | 12 notes on many tools; four participants combine two or more, three rely on memory or nothing |
+| **E · Late starts are deliberate** | Waiting for topics to be taught, or working better close to the date — but P01 does the opposite | Confidence that early work will not be wasted | 9 notes, 7 of them from P06 and P08 |
+
+**What the wall could not support.** Cluster B's claim that students *pay* for moved deadlines rests on two notes (P06-#7a, P06-#7b), and "how firm a deadline is" was inferred from three others. Cluster E is thin, with seven of its nine notes from two participants, and two notes that contradict Cluster C were not placed on the wall. These limits are recorded in D2 and are repeated here rather than quietly dropped.
+
+## Who we designed for
+
+Three personas cover the range in the evidence: how much structure a student puts around planning, and when they start. They are labels for patterns, not individuals — no invented age, background or goals, and where the evidence was silent the persona says so.
+
+| | Tracks work in | Orders by | When the plan breaks | Wants |
+|:--|:--|:--|:--|:--|
+| **A · Calendar Planner** (P01, P06, P09) | Calendar plus a list; GCR copied into a calendar | Nearest deadline, grade share, task length | Keeps majors, delays minor homework, drops optional reading, moves low-weight work last | A stricter tracker with status updates; less effort moving GCR items |
+| **B · Deadline-Driven Minimalist** (P04, P05, P10; P02 partly) | GCR, the LMS, or memory | Earliest due date, then difficulty | Adjusts priorities or switches to another task | **Nothing stated** — all three do nothing extra today |
+| **C · Strategic Delayer** (P08, P03; P07 partly) | GCR notifications; LMS plus class group plus phone notes | Grade weight and difficulty; deadline and difficulty | Uses the rubric to lose the fewest points; does what they can | To know how firm a deadline is and when work is safe to start |
+
+Persona B is the constraint that shaped the build. It has no stated wants: those participants do nothing extra to ease planning today (P04-Q9, P05-Q9, P10-#9), and P10 finds the LMS and emails sufficient. Any design that adds setup loses them — which is why capture asks for a name and a date and nothing else.
+
+## Problem framing
+
+**Hierarchical task analysis, top level.** The plan loops, and that loop is the brief: adjustment is not an error state, it is a normal step.
+
+- **0.** Decide what to work on and keep the plan workable when deadlines overlap or change.
+- **1.** Find out what is due → **2.** Decide the order → **3.** Do the work.
+- **4.** Adjust the plan when it breaks → return to 2.
+- *Plan 0:* do 1, then 2, then 3. If a deadline changes or a task overruns at any time, do 4, then return to 2.
+
+**Journey map — where it hurts.** Each stage below is evidenced; the quote is the participant's own words.
+
+| Stage | What happens | What the student says | Opportunity |
+|:--|:--|:--|:--|
+| 1 · Find out what is due | LMS, GCR or class group, then dates copied into a calendar, notes or a list (P09-#9) | "in my mind" (P05-Q1b) | One trustworthy view, with minimal re-entry |
+| 2 · Decide the order | Deadline, weight and length compared in the head, by different rules | "Mostly the panic of an approaching deadline" (P01-Q4a) | The three factors, visible together |
+| 3 · Do the work | Early or late, in bursts, heavy tasks handed to AI | "Early means more time and rechecking" (P08-#8b) | Confidence that early work is not wasted |
+| 4 · The plan breaks | Other readings skimmed, everything else postponed, extensions requested | "dedlines r dedlines. So I have to adjust" (P02-Q6b) | Realistic workload, and how firm a date is |
+| 5 · Re-plan and give things up | Majors kept, optional work dropped, dates edited, weakest course first (P05-Q8) | "going with the flow" (P02-Q8) | Re-plan without starting again |
+
+**How might we…** (D2)
+
+- …help students weigh deadline, grade weight and effort together when choosing what to do next?
+- …help students judge how long a task will really take before they commit time to it?
+- …help students keep a workable plan when a deadline moves or a task overruns?
+
 ## Requirements (D2)
 
-| ID | Requirement | Target |
-|:--|:--|:--|
-| R1 | Deciding factors are visible | The user can say why the top task is first |
-| R2 | Re-plan after a deadline change | ≥ 90% unaided, within 2 minutes |
-| R3 | Trust that the plan is current | ≥ 80% rate 4+/5 |
-| R4 | Low planning effort | Sustained over a 5-day trial |
-| R5 | Accessible and understandable | Zero WCAG 2.2 AA failures; ≥ 90% understand every label |
+Three user stories, one per persona, each anchored to the notes behind it:
+
+- **As a Calendar Planner,** I want to see the deadline, grade weight and effort of all my upcoming tasks together, so that I can choose what to do next without working it out in my head. *(P01-Q2a, P01-Q2b, P01-Q3, P09-#2, P06-#2a)*
+- **As a Deadline-Driven Minimalist,** I want to know what is due next without extra setup or upkeep, so that planning does not cost more effort than the work itself. *(P04-Q9, P05-Q9, P10-#9, P09-#9)*
+- **As a Strategic Delayer,** I want to know how firm a deadline is and when work is safe to start, so that I do not waste early effort on work that may change. *(P08-#4b, P08-#8a, P08-#8b, P08-#8c, P06-#6)*
+
+| ID | Requirement | Success criterion | Traces to |
+|:--|:--|:--|:--|
+| R1 | Visibility of the deciding factors | ≥ 90% of first-time users, shown six tasks, correctly report deadline, weight and effort of any three named tasks — within 60 s, unaided | Cluster A; story 1 |
+| R2 | Re-planning after a change | ≥ 90% bring the plan up to date in ≤ 2 min, unaided, entering only the changed task | Cluster B; stories 1, 3 |
+| R3 | Trust in what is shown | After a trial in which one deadline changes, ≥ 80% rate ≥ 4/5 on "I trust that what I see is up to date" | Clusters B, D; story 3 |
+| R4 | Low planning effort | In a 5-day trial, median maintenance ≤ 2 min/day; ≥ 80% of users who currently do nothing extra set up in ≤ 5 min | Cluster D; story 2 |
+| R5 | Accessible and understandable | Zero WCAG 2.2 AA failures (contrast, 200% resize, keyboard and screen reader on the core screens); ≥ 90% understand every label, including mixed Urdu/English testers | P10's mixed-language answers; stories 1–3 |
+
+Two honest notes. R4 is a tolerance test, not a stated need, because Persona B stated no wants. And the thresholds are the team's proposals — D2 flags that they were not ratified by the instructor, so they are targets we measured against, not externally agreed criteria.
 
 ## Design decisions
 
 **The next action explains itself.** A hero card names the task to do next and gives the reason in a sentence built from the same inputs as the ranking — "why this is first: due in 2 days and worth 30% of your grade". The internal numbers still exist, one disclosure away behind *Show the score*. Plain language first, arithmetic second.
 
-**One ranking, three honest factors.** Urgency (linear over 14 days), grade weight and effort are each scaled 0–1 and averaged; the user can switch the rule to deadline-only, weight-only or effort-only. A blank weight or effort is **excluded from the score, never guessed** — a made-up number would quietly corrupt the recommendation.
+**One ranking, three honest factors.** Urgency (linear over 14 days), grade weight and effort are each scaled 0–1 and averaged; the user can switch the rule to *Deadline*, *Grade weight* or *Effort*. A blank weight or effort is **excluded from the score, never guessed** — a made-up number would quietly corrupt the recommendation.
 
 **Deadline changes are reviewed, never applied silently.** When a date moves, the plan stays untouched and a banner says so. *Review changes* shows Before → After side by side, warns about tasks due within three days of the new date, and offers *Accept new date* or *Keep old date*. Both paths are reversible.
 
@@ -57,9 +137,19 @@ A second, unanticipated friction appeared in testing: students are often told ab
 
 ## Alternatives we considered
 
-Every requirement had more than one defensible answer. Below is the divergence set we worked through: **what shipped**, and what we rejected, with the cost that decided it. The rejections cluster around four costs — scanability, accessibility, data we cannot honestly verify, and scope a single-file prototype cannot carry.
+D3 carried five candidate concepts. Two were combined into the build; the rest were rejected for reasons that still hold.
 
-**R1 · Deadline, weight and effort together — shipped: one list with all three factors per row, plus a switchable ranking rule.** Rules are *Balanced*, *Deadline*, *Grade weight* and *Effort*, because participants did not share a rule.
+| | Alternative | Verdict |
+|:--|:--|:--|
+| **A1** | **Next-Up list** — one ranked list, with deadline, weight and effort in every row | **Shipped.** It carries R1 with no new navigation and no new data entry. |
+| A2 | Workload timeline — tasks as day-by-day bars, with overloaded days flagged | Rejected: it needs a week-scale view the phone-first reading path cannot show without a new navigation level, and the same arithmetic already appears in the ranking. |
+| A3 | Chat planner — a WhatsApp-style bot that takes and answers planning messages | Rejected: a channel we could not test or verify, a backend we did not have, and it would have replaced the interface under test. |
+| A4 | Deadline reliability layer — how firm each date is, plus a safe start date | Rejected: no LMS exposes a confidence signal, and a wrong *firm* label is worse than no label. The intent survives as the clash warning in the review screen. |
+| **A5** | **Change-first re-planner** — after a change, show only the affected tasks | **Shipped**, folded into *Review changes*. |
+
+Everything below is a further option, grouped by the requirement it would have served, with the cost that decided it. The costs recur: scanability, accessibility, data we cannot honestly verify, and scope a single-file prototype cannot carry.
+
+**R1 · Deadline, weight and effort together — shipped: A1, one list with all three factors per row, plus a switchable ranking rule.** Rules are *Balanced*, *Deadline*, *Grade weight* and *Effort*, because participants did not share a rule.
 
 - *Weighted slider* — the student tunes how much each factor matters. Rejected: a continuous slider implies a precision the ranking does not have, is the weakest control for keyboard and low-vision users, and produces a different rule for every position. Four named rules say the same thing and can be tested.
 - *Bubble map* — deadline on one axis, weight on the other, effort as radius. Rejected: it reads as a scatter plot, not a plan; ordering by area is hard to judge and impossible to read with a screen reader.
@@ -69,26 +159,23 @@ Every requirement had more than one defensible answer. Below is the divergence s
 **R2/R3 · Re-planning after a moved deadline — shipped: change-first review, nothing applied silently.** Affected tasks only, Before → After, a *due within three days* warning, *Accept new date* or *Keep old date*, both reversible.
 
 - *Personal buffer deadlines* — the manual habit P01-Q9 describes. We kept the intent, not the mechanism: the review warns when a new date lands close to another task instead of quietly maintaining a second date per task the student has to remember.
-- *Deadline reliability layer* — how firm each date is, plus a safe start date. Rejected: it needs a confidence signal no LMS exposes; a wrong *firm* label is worse than no label.
 - *Drag-to-preview what-if* — strongest next candidate, deferred: precise dragging is the weakest input for the participants who needed the most help, and preview-then-commit doubles the state that has to stay truthful.
 - *Re-rank automatically on change* — rejected outright. It is the failure the review screen exists to prevent, and the one R3 measures trust against.
 
 **Effort · Underestimation and its spillover — shipped: effort is one of the three factors, and a blank effort is excluded, never guessed.**
 
-- *Workload timeline* — tasks as bars per day with overloaded days flagged. Deferred: it needs a week-scale view the phone-first reading path cannot show without a new navigation level, and the same arithmetic is already visible in the ranking.
 - *Estimate calibrator* — planned against actual time, reported back as a personal bias. Rejected: it needs multi-week retention and storage, and one tracked estimate is not evidence.
 - *Split-before-estimate, halfway check-in, protected slack* — each adds a step to a flow whose entire win was 18 seconds. Better as a v2 mode than as the default path.
 
 **R3/R4 · Getting work in without manual effort — shipped: capture-first (name and due date only) and one daily check.**
 
-- *Forwarded-email inbox, browser button, calendar feed, lock-screen widget, chat bot* — rejected as one group. Each needs an account, a third-party integration or a backend, and each adds a place where the plan can silently disagree with the source of truth. They are the right answer for a product; here they would have replaced the thing under test with an integration we could not verify.
+- *Forwarded-email inbox, browser button, calendar feed, lock-screen widget* — rejected as one group. Each needs an account, a third-party integration or a backend, and each adds a place where the plan can silently disagree with the source of truth. They are the right answer for a product; here they would have replaced the thing under test with an integration we could not verify.
 
 **R5 · Accessibility and language — shipped: English, full RTL Urdu and Roman Urdu; three text sizes; high-contrast mode; reduced-motion support.**
 
 - *Icon-plus-word labels* — half adopted: every factor icon accompanies a plain word, never replaces it.
 - *Voice in and out* — rejected: recognition accuracy in Urdu is uneven, and a misheard due date is a silent data error that the review flow would then present as fact.
 - *Focus mode* — not a separate mode: the large-text, high-contrast and reduced-motion settings already compose into it, and a fourth mode adds a state the student must understand before they can benefit.
-- *Bilingual chat planner* — rejected with the rest of the integration layer: it reproduces the language coverage the interface already has, at the cost of an unverifiable channel.
 
 ---
 
@@ -173,7 +260,17 @@ The mixed-language gap (A-09) remains: form labels and some messages stay in Eng
 
 ## Limitations
 
-- Nine convenience participants from one university; eight of nine in computing; none who use a screen reader or large-text settings
+**Discovery (D1–D2).**
+
+- Ten participants by convenience from personal and class networks; answers were short written responses and follow-ups were not possible, so depth per participant is limited and most quotes are a single line.
+- Personas are patterns in the evidence, not confirmed profiles. Persona B states no wants at all, and Persona C leans on two participants plus one partial.
+- Cluster thinness is recorded, not hidden: the re-planning *burden* claim rests on two notes (P06-#7a, P06-#7b), Cluster E has seven of its nine notes from two participants, and two notes contradicting Cluster C were never placed on the wall.
+- D1 did not ask about accessibility, so R5 rests on one mixed-language participant and on evidence that planning happens under strain. No discovery participant used a screen reader or large-text settings.
+- The success thresholds (90%, 2 minutes, 80%, 5 days) are the team's proposals in D2, flagged there as unratified; they are targets we measured against, not agreed criteria.
+
+**Testing (D5).**
+
+- Nine convenience participants from one university; eight of nine in computing
 - One session each, desktop only — no mobile, touch or real push notifications; habit and trust (R3, R4) need a multi-day trial
 - The two rounds used different task sets and success scales, so rates are reported per round and only qualitative themes are pooled
 - The same person ran, recorded and coded each round; no second coder
@@ -210,7 +307,7 @@ Notes:
 
 ## Evaluation notes and AI use
 
-Participants are anonymised (I1–I5, H1–H4); names, emails and student numbers appear nowhere. Recordings and raw transcripts are held privately by the team, not in this repository.
+Participants are anonymised throughout: discovery participants are P01–P10, test participants I1–I5 and H1–H4. Names, emails and student numbers appear nowhere. Recordings, raw transcripts and interview notes are held privately by the team, not in this repository.
 
 As recorded in the D5 report: AI tools helped with log and protocol templates, wording, merging the two rounds and formatting this kind of summary; they were not used as evaluators, and no participant, observation, time, score or quote was generated or altered. Every finding was produced by a team member and checked against the prototype's code or the session recordings.
 
