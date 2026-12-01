@@ -8,14 +8,17 @@ This repository is not a coding sample. It is a design case study: how the probl
 
 **Team 14:** Huzaifa Mohammad · Hassan Javaid · Inam ul Haq
 
-| Stage | What it produced | Where it is below |
-|:--|:--|:--|
-| D1A / D1B | Research question, piloted protocol, ten interviews | [How we found out](#how-we-found-out-d1) |
-| D2 | Affinity wall, personas, journey map, task analysis, requirements | [Who we designed for](#who-we-designed-for) · [Requirements](#requirements-d2) |
-| D3 | Five candidate designs, two combined into the build | [Alternatives we considered](#alternatives-we-considered) |
-| D4 | The interactive prototype | [Design decisions](#design-decisions) |
-| D5 | Expert inspection and nine-participant testing | [How we evaluated it](#how-we-evaluated-it) |
-| D6 | This build, with the five fixes applied | [What changed](#what-changed-d5--d6) |
+| Stage | Deliverable | Due | Where it is below |
+|:--|:--|:--|:--|
+| **D1A** | Research question, materials and protocol (piloted 17 Sep) | — | [How we found out](#how-we-found-out-d1) |
+| **D1B** | Fieldwork evidence and research reflection | 4 Oct 2026 | [How we found out](#how-we-found-out-d1) |
+| **D2** | Synthesis and requirements | 13 Oct 2026 | [Personas](#who-we-designed-for) · [Framing](#problem-framing) · [Requirements](#requirements-d2) |
+| **D3** | Ideation — five candidate designs | 22 Oct 2026 | [Alternatives we considered](#alternatives-we-considered) |
+| **D4** | Prototype | 4 Nov 2026 | [Design decisions](#design-decisions) |
+| **D5** | Expert evaluation and user testing | 23 Nov 2026 | [How we evaluated it](#how-we-evaluated-it) |
+| **D6** | Iterate and deliver — demo, report, presentation | 29 Nov 2026 | [What changed](#what-changed-d5--d6) |
+
+*Deadlines as set in the course's Google Classroom.*
 
 ![Next-Up Plan in use — ranking, the score behind it, a moved deadline, and the review screen](docs/nextup.gif)
 
@@ -43,6 +46,8 @@ The measured consequence, from our testing (D5): after a deadline moved, **only 
 A second, unanticipated friction appeared in testing: students are often told about an assignment *before* its grade weight or effort estimate is announced. A form that refuses to save without those numbers stops the only moment the student is paying attention.
 
 ## How we found out (D1)
+
+D1 ran in two halves. D1A fixed the research question, consent, sampling and protocol. D1B is the fieldwork and the reflection on it; the notes it produced are the ones cited throughout this section.
 
 **Research question.** *How do university students currently prioritize and adjust their study plans when multiple academic deadlines overlap or their workload changes?* It deliberately asks about existing behaviour, not about wanting an app.
 
@@ -137,7 +142,7 @@ Two honest notes. R4 is a tolerance test, not a stated need, because Persona B s
 
 ## Alternatives we considered
 
-D3 carried five candidate concepts. Two were combined into the build; the rest were rejected for reasons that still hold.
+D3 (Ideation) carried five candidate concepts. Two were combined into the build; the rest were rejected for reasons that still hold.
 
 | | Alternative | Verdict |
 |:--|:--|:--|
@@ -300,7 +305,7 @@ python -m http.server 8000
 
 Notes:
 
-- The prototype uses a fixed demo date of **Wed 4 Nov 2026** and seed tasks
+- The prototype uses a fixed demo date of **Wed 4 Nov 2026**, the day the D4 prototype was due, with seed tasks
 - The *Demo control* button at the bottom of the task list simulates a teacher moving the Project deadline one week later
 - State is stored in `localStorage` under `nextup-desktop1`; clear it to reset
 - Publishing note: one contrast fix was applied when this repository was published — the *Show the score* disclosure inside the blue hero card inherited a muted colour and was unreadable
@@ -319,4 +324,4 @@ As recorded in the D5 report: AI tools helped with log and protocol templates, w
 - Hassan Javaid — [github.com/Hasni08](https://github.com/Hasni08)
 - Inam ul Haq
 
-*Course prototype, December 2026. Kept public as a design case study.*
+*Course prototype, autumn 2026. Kept public as a design case study.*
