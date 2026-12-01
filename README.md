@@ -2,7 +2,7 @@
 
 **A student planner that tells you what to do next — and what changed when a deadline moves.**
 
-Built as the CS3014 *Applied HCI* course project (Team 14) at FAST-NUCES Islamabad, end to end: ten discovery interviews, an affinity wall, three personas, a requirements set, five candidate designs, and a prototype evaluated in two rounds of think-aloud testing. **The build in this repository is the D6 submission, with the five fixes that testing produced already applied.**
+Built as the CS3014 *Applied HCI* course project (Team 14) at FAST-NUCES Islamabad, end to end: ten discovery responses, an affinity wall, three personas, a requirements set, five candidate designs, and a prototype evaluated in two rounds of think-aloud testing. **The build in this repository is the D6 submission, with the five fixes that testing produced already applied.**
 
 This repository is not a coding sample. It is a design case study: how the problem was framed, what the evidence could and could not support, what was built and what was rejected, how it was evaluated, and what changed as a result. The artefact itself is a single self-contained `index.html` with no build step and no backend.
 
@@ -51,9 +51,13 @@ D1 ran in two halves. D1A fixed the research question, consent, sampling and pro
 
 **Research question.** *How do university students currently prioritize and adjust their study plans when multiple academic deadlines overlap or their workload changes?* It deliberately asks about existing behaviour, not about wanting an app.
 
-**Method.** Ten undergraduates, P01–P10 (five in the first round, five in an addendum), one semi-structured interview each, 15–20 minutes, purposive sampling with convenience recruitment through class networks, anonymised to participant codes. Answers were short written responses and follow-ups were not possible — a limit we carried into the analysis rather than smoothed over. These ten are the discovery sample; the nine people who tested the prototype in D5 are a separate group.
+**Method.** Ten undergraduates, P01–P10 (P01–P05 in D1B, P06–P10 in a later addendum), purposive sampling with convenience recruitment through class networks, anonymised to participant codes. The protocol was designed as a 15–20-minute semi-structured interview; fieldwork ran as **written responses over WhatsApp on 4 October**, with the two warm-up and eight core questions sent as one numbered list and the wording lightly simplified for reading. These ten are the discovery sample; the nine people who tested the prototype in D5 are a separate group.
 
 **The protocol was piloted before it was used** (17 September 2026, a third-year student outside the team), and the pilot changed three things: the deadline-change question was ambiguous about *who* moved the date, so it was reworded to say instructor-initiated; two questions overlapped and were reordered with a bridging line; and a soft time check was added after the third core question because the walkthrough answer overran. This is the first iteration in the project, and it happened before any design existed.
+
+**The format was a logged deviation, not an interview.** Written responses were a deadline decision, recorded in D1B as a deviation with its cost: the interviewer could not probe, so P02's one-line answers on how they decide what to keep, and on what makes planning easier, were never unpacked; one answer ("had to wake up late") stayed ambiguous; and P04 numbered two answers "8", so answers had to be mapped back to questions by their order. The responses were left unedited rather than interpreted, so nothing entered the analysis that a participant did not write.
+
+**What the pilot revision bought.** The rewritten deadline-change question held: P01 and P05 each described an instructor extending a deadline, P03 described re-planning around a new one, and P02 understood the question although it had not happened to them — none confused it with their own workload building up, which was the pilot's failure. Concrete examples survived the written format (P01's whiteboard during finals week, the overnight web development assignment), and no participant drifted into describing an app they wanted, which was the protocol's stated aim. The team's own reflection names what to change next time: recruit in the week after D1A approval, recruit across years and departments rather than personal networks, and keep the live format, because the written one cannot probe.
 
 **Affinity wall.** Five clusters, with every claim carrying the note IDs behind it:
 
@@ -267,7 +271,7 @@ The mixed-language gap (A-09) remains: form labels and some messages stay in Eng
 
 **Discovery (D1–D2).**
 
-- Ten participants by convenience from personal and class networks; answers were short written responses and follow-ups were not possible, so depth per participant is limited and most quotes are a single line.
+- Ten participants by convenience from personal and class networks; recruitment was left late enough that the planned live interviews became written WhatsApp responses, so there was no probing and most quotes are a single line.
 - Personas are patterns in the evidence, not confirmed profiles. Persona B states no wants at all, and Persona C leans on two participants plus one partial.
 - Cluster thinness is recorded, not hidden: the re-planning *burden* claim rests on two notes (P06-#7a, P06-#7b), Cluster E has seven of its nine notes from two participants, and two notes contradicting Cluster C were never placed on the wall.
 - D1 did not ask about accessibility, so R5 rests on one mixed-language participant and on evidence that planning happens under strain. No discovery participant used a screen reader or large-text settings.
@@ -312,7 +316,7 @@ Notes:
 
 ## Evaluation notes and AI use
 
-Participants are anonymised throughout: discovery participants are P01–P10, test participants I1–I5 and H1–H4. Names, emails and student numbers appear nowhere. Recordings, raw transcripts and interview notes are held privately by the team, not in this repository.
+Participants are anonymised throughout: discovery participants are P01–P10, test participants I1–I5 and H1–H4. Names, emails and student numbers appear nowhere. Recordings, raw transcripts, written responses and team notes are held privately by the team, not in this repository.
 
 As recorded in the D5 report: AI tools helped with log and protocol templates, wording, merging the two rounds and formatting this kind of summary; they were not used as evaluators, and no participant, observation, time, score or quote was generated or altered. Every finding was produced by a team member and checked against the prototype's code or the session recordings.
 
