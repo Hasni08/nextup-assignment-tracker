@@ -8,7 +8,9 @@ This repository is not a coding sample. It is a design case study: the problem f
 
 **Team 14:** Huzaifa Mohammad · Hassan Javaid · Inam ul Haq
 
-![Next-Up Plan — Tasks screen](docs/tasks.png)
+![Next-Up Plan in use — ranking, the score behind it, a moved deadline, and the review screen](docs/nextup.gif)
+
+*Walking through the prototype: open the score behind the top-ranked task, switch priority rule, run the simulated deadline change, then review what moved.*
 
 ---
 
@@ -43,6 +45,8 @@ A second, unanticipated friction appeared in testing: students are often told ab
 
 **Deadline changes are reviewed, never applied silently.** When a date moves, the plan stays untouched and a banner says so. *Review changes* shows Before → After side by side, warns about tasks due within three days of the new date, and offers *Accept new date* or *Keep old date*. Both paths are reversible.
 
+![Review changes screen](docs/review.png)
+
 **Capture first, detail later.** Only a name and a due date are required. A task saved without weight or effort is tagged *Add details* and still ranks — with the missing factor left out.
 
 **Reversibility as a rule.** Done, delete, restore and accepting a date change all offer undo. Undo stays until it is dismissed. Delete asks first. Focus returns to the item the user acted on, not the top of the page.
@@ -50,8 +54,6 @@ A second, unanticipated friction appeared in testing: students are often told ab
 **Accessibility is a requirement, not a polish pass.** Skip link, visible focus, keyboard-operable menus and tabs, switch roles and live regions, high-contrast mode with 2px borders, three text sizes, and reduced-motion support. The interface ships in English, Urdu (full RTL with Noto Naskh Arabic) and Roman Urdu.
 
 **A daily check, not a notification firehose.** One in-app prompt — "look at GCR for anything new, and add it as a task" — with a *Nothing new today* button. It was the most successful feature in testing: 4 of 4 completed it unaided, median **18 seconds**, mean ease score **6.75/7**.
-
-![Review changes screen](docs/review.png)
 
 ---
 
