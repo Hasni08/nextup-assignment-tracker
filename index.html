@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Next-Up Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f4f9;--card:#fff;--ink:#15172b;--mut:#555a7a;--line:#d5d8ea;--pri:#3338c9;--onp:#fff;--soft:#e8e9fb;--wb:#fff1cc;--wi:#6b4a00;--ob:#dcf3ee;--oi:#0b5c52;--bad:#b3261e;--fs:1rem;--bw:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1120;--card:#181b30;--ink:#eef0ff;--mut:#adb2d6;--line:#2f3358;--pri:#9094ff;--onp:#0f1120;--soft:#242850;--wb:#3d3000;--wi:#ffd966;--ob:#0d3a35;--oi:#7fe3d3;--bad:#ff8f86}}
+:root[data-theme=dark]{--bg:#0f1120;--card:#181b30;--ink:#eef0ff;--mut:#adb2d6;--line:#2f3358;--pri:#9094ff;--onp:#0f1120;--soft:#242850;--wb:#3d3000;--wi:#ffd966;--ob:#0d3a35;--oi:#7fe3d3;--bad:#ff8f86}
+body.hc{--bg:#fff;--card:#fff;--ink:#000;--mut:#000;--line:#000;--pri:#000;--onp:#fff;--soft:#fff;--wb:#fff;--wi:#000;--ob:#fff;--oi:#000;--bad:#000;--bw:2px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.45 Figtree,"Segoe UI",Arial,sans-serif}
+body.s{--fs:.9rem}body.l{--fs:1.2rem}
+:lang(ur),:lang(ur) *{font-family:"Noto Naskh Arabic","Segoe UI",serif}
+h1,h2,.hd{font-family:"Bricolage Grotesque",Figtree,Arial,sans-serif;letter-spacing:-.01em}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr) 330px;gap:1.4rem;max-width:1360px;margin:0 auto;padding:1.2rem 1.5rem 2rem;align-items:start}
+.side{position:sticky;top:1.2rem;display:flex;flex-direction:column;gap:.4rem}
+.brand{font:800 1.6em "Bricolage Grotesque",sans-serif;margin:0 0 1rem;display:flex;align-items:center;gap:.5rem}.brand b{width:2rem;height:2rem;border-radius:9px;background:var(--pri);color:var(--onp);display:grid;place-items:center;font-size:.8em}
+.side button{justify-content:flex-start;text-align:start;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.side [aria-current=page]{background:var(--soft);border-color:var(--pri)}
+.bdg{background:var(--wi);color:var(--wb);border-radius:99px;padding:0 .5rem;font-size:.8em}
+.main{min-width:0}.main.wide{grid-column:2/4}
+.right{position:sticky;top:1.2rem;max-height:calc(100vh - 2.4rem);overflow:auto}
+h1{font-size:1.9em;font-weight:800;margin:0 0 .2rem;line-height:1.1}h1:focus{outline:3px solid var(--pri);outline-offset:4px}
+h2{font-size:1.1em;margin:1.2rem 0 .4rem}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:2.75rem;min-width:2.75rem;padding:.45rem 1rem;background:var(--card);border:var(--bw) solid var(--line);border-radius:12px;font-weight:700;cursor:pointer}
+button:hover{border-color:var(--pri)}
+button.p{background:var(--pri);color:var(--onp);border-color:var(--pri)}button.full{width:100%}
+button.q{background:transparent;border-color:transparent;color:var(--pri);text-decoration:underline}
+:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+.m{color:var(--mut);font-size:.88em}
+.card{background:var(--card);border:var(--bw) solid var(--line);border-radius:16px;padding:.9rem;margin:.7rem 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.8rem}
+.stats div{background:var(--card);border:var(--bw) solid var(--line);border-radius:14px;padding:.6rem .8rem}
+.stats b{display:block;font:800 1.5em "Bricolage Grotesque",sans-serif}
+.hero{background:var(--pri);color:var(--onp);border-radius:20px;padding:1.2rem;margin:.9rem 0}
+.hero .hd{font-size:1.7em;font-weight:800;margin:.2rem 0 .5rem;line-height:1.15}
+.hero .pill{background:rgba(255,255,255,.2);color:inherit}.hero .bar{background:rgba(255,255,255,.3)}.hero .bar i{background:var(--onp)}
+.hero button{background:var(--onp);color:var(--pri);margin-top:.7rem}.hero .sc summary{color:inherit;opacity:.85}
+body.hc .hero{border:3px solid #000}body.hc .hero .pill{border:2px solid #fff}
+.party{position:relative;overflow:hidden;text-align:center;background:var(--ob);color:var(--oi);border:var(--bw) solid var(--oi);border-radius:24px;padding:3rem 1rem;margin:.9rem 0}
+.party .big{font-size:4.5rem;line-height:1}.party .hd{font-size:2.2em;font-weight:800;margin:.4rem 0}
+.cf{position:absolute;inset:0;pointer-events:none}.cf i{position:absolute;top:-12px;left:var(--x);width:9px;height:14px;background:var(--pri);border-radius:2px}.cf i:nth-child(3n){background:var(--wi)}.cf i:nth-child(3n+1){background:var(--bad)}
+@media (prefers-reduced-motion:no-preference){.cf i{animation:fall 3.2s var(--d) infinite linear}@keyframes fall{to{translate:0 420px;rotate:540deg}}.party .big{animation:pop .8s ease-out}@keyframes pop{from{scale:.3;opacity:0}}}
+.ban{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--wb);color:var(--wi);border-radius:14px;border:var(--bw) solid var(--wi);border-inline-start:6px solid var(--wi);padding:.7rem;margin:.7rem 0}
+.toast{position:fixed;top:1rem;right:1rem;z-index:30;max-width:24rem;display:flex;gap:.8rem;align-items:center;background:var(--ink);color:var(--bg);border-radius:14px;padding:.7rem 1rem;box-shadow:0 8px 28px rgba(0,0,0,.3);font-weight:600}.toast:empty{display:none}
+.toast button{background:transparent;color:var(--bg);border-color:var(--bg);min-height:2.25rem}
+.bar2{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:.8rem 0 .2rem}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:11px;font-size:.9em;padding:.3rem .9rem}.seg [aria-selected=true]{background:var(--pri);color:var(--onp)}
+.dd{position:relative}.menu{position:absolute;right:0;top:calc(100% + 4px);z-index:8;min-width:15rem;background:var(--card);border:var(--bw) solid var(--pri);border-radius:14px;padding:.3rem;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.menu button{display:block;width:100%;text-align:start;border:0;border-radius:10px}.menu [aria-checked=true]{background:var(--soft)}.menu [aria-checked=true]:after{content:" ✓"}
+.task{display:flex;gap:.7rem;align-items:flex-start}.task.ch{border-width:3px;border-color:var(--wi)}
+.rk{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800}
+.tb{flex:1;min-width:0}.nm{display:block;background:none;border:0;padding:0;min-height:2rem;text-align:start;font:700 1.08em "Bricolage Grotesque",sans-serif;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;margin:.2rem 0}
+.pill,.tag{display:inline-block;border-radius:99px;padding:.05rem .6rem;font-size:.82em;font-weight:700;background:var(--soft)}
+.pill.hot{background:var(--wb);color:var(--wi);border:var(--bw) solid var(--wi)}.tag.f{background:var(--ob);color:var(--oi)}.tag.v{background:var(--wb);color:var(--wi)}
+.mts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.4rem 0}.mt{font-size:.82em;font-weight:600}
+.bar{display:block;height:7px;border-radius:9px;background:var(--soft);margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:9px}
+.ck{font-size:.85em;padding:.3rem .8rem}
+.dnr{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.6rem 0;border-top:var(--bw) solid var(--line)}.dnr:first-of-type{border-top:0}.dnr strong{display:block}
+label,legend{font-weight:700;display:block;margin:.8rem 0 .25rem}
+input[type=text],input[type=date],input[type=time],input[type=file],textarea{width:100%;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.6rem .75rem;min-height:2.75rem}
+input[aria-invalid=true]{border-color:var(--bad);border-width:3px}
+.err{border:3px solid var(--bad);border-radius:14px;padding:.7rem;margin:.7rem 0;color:var(--bad);font-weight:600}.err h2{margin:0 0 .2rem}
+.fe{color:var(--bad);font-weight:700;margin:.25rem 0}
+fieldset{border:var(--bw) solid var(--line);border-radius:14px;margin:.8rem 0;padding:.3rem .8rem;background:var(--card)}
+.o{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:600;margin:0}.o input{width:1.3rem;height:1.3rem;accent-color:var(--pri)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}.f2{max-width:760px}
+.ba{display:flex;gap:.5rem;margin:.5rem 0}.ba>div{flex:1;border:var(--bw) solid var(--line);border-radius:12px;padding:.6rem;background:var(--bg)}.ba>.a{background:var(--pri);color:var(--onp);font-weight:700;border-color:var(--pri)}
+.btns{display:flex;gap:.5rem;margin-top:.8rem}.btns>button{flex:1}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.demo{border:2px dashed var(--line);border-radius:14px;padding:.8rem;margin-top:1.4rem}
+.sr{position:absolute;left:-999px}.skip{position:absolute;left:-999px;z-index:40}.skip:focus{left:.5rem;top:.5rem;background:var(--card);padding:.5rem;border:2px solid var(--pri)}
+@media (max-width:1050px){.shell{grid-template-columns:1fr}.main.wide{grid-column:auto}.side{position:static;flex-direction:row;flex-wrap:wrap}.brand{width:100%;margin:0}.right{position:static;max-height:none}.row{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.task.click{cursor:pointer}.acts{display:flex}.sc{margin-top:.3rem}.sc summary{cursor:pointer;font-size:.88em;color:var(--mut);min-height:1.6rem}.toast button[data-a=tx]{margin-inline-start:.4rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell" id="app"><nav class="side" id="nav" aria-label="Main"></nav><main class="main" id="main"></main><aside class="right" id="right" aria-label="Completed tasks"></aside></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){'use strict';
+var TODAY=new Date(2026,10,4,12),KEY='nextup-desktop1';
+var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+// English is complete. Urdu and Roman Urdu cover the main labels; anything missing falls back to English.
+var T={en:{tasks:'Tasks',add:'Add task',settings:'Settings',review:'Review changes',done:'Done',upd:'Last updated',due:'Due',worth:'Worth',about:'About',h:'h',firm:'Firm',move:'May move',list:'All tasks',course:'By course',prio:'Prioritize by',bal:'Balanced (all three)',rd:'Deadline',rw:'Grade weight',re:'Effort',next:'Do this next',save:'Save',cancel:'Cancel',accept:'Accept new date',undo:'Undo',undoc:'Keep old date',edit:'Edit task',lang:'Language',size:'Text size',hc:'High contrast',name:'Task name',weight:'Grade weight (%)',effort:'Time estimate (hours)',details:'Task details',open:'Open tasks',week:'Hours due this week',nd:'Next due',del:'Delete task',comp:'Completed',restore:'Restore'},
+ur:{tasks:'کام',add:'کام شامل کریں',settings:'ترتیبات',review:'تبدیلیاں دیکھیں',done:'مکمل',upd:'آخری اپ ڈیٹ',due:'آخری تاریخ',worth:'وزن',about:'تقریباً',h:'گھنٹے',firm:'پکی',move:'بدل سکتی ہے',list:'تمام کام',course:'کورس کے مطابق',prio:'ترجیح بلحاظ',bal:'متوازن (تینوں)',rd:'آخری تاریخ',rw:'گریڈ وزن',re:'محنت',next:'اب یہ کریں',save:'محفوظ کریں',cancel:'منسوخ',accept:'تبدیلیاں قبول کریں',undo:'واپس کریں',undoc:'تبدیلی واپس کریں',edit:'کام میں ترمیم',lang:'زبان',size:'متن کا سائز',hc:'زیادہ کنٹراسٹ',name:'کام کا نام',weight:'گریڈ وزن (%)',effort:'وقت کا اندازہ (گھنٹے)',details:'کام کی تفصیل',open:'کھلے کام',week:'اس ہفتے کے گھنٹے',nd:'اگلی تاریخ',del:'کام حذف کریں',comp:'مکمل شدہ',restore:'بحال کریں'},
+rm:{tasks:'Kaam',add:'Kaam shamil karein',settings:'Settings',review:'Tabdeeliyan dekhein',done:'Mukammal',upd:'Aakhri update',due:'Aakhri tareekh',worth:'Wazan',about:'Taqriban',h:'ghante',firm:'Pakki',move:'Badal sakti hai',list:'Tamam kaam',course:'Course ke mutabiq',prio:'Tarjeeh by',bal:'Mutawazin (teeno)',rd:'Deadline',rw:'Grade wazan',re:'Mehnat',next:'Ab yeh karein',save:'Save karein',cancel:'Cancel',accept:'Tabdeeliyan qabool karein',undo:'Wapas karein',undoc:'Tabdeeli wapas karein',edit:'Kaam edit karein',lang:'Zubaan',size:'Text size',hc:'Zyada contrast',name:'Kaam ka naam',weight:'Grade wazan (%)',effort:'Waqt ka andaza (ghante)',details:'Kaam ki tafseel',open:'Khule kaam',week:'Is hafte ke ghante',nd:'Agli tareekh',del:'Kaam delete karein',comp:'Mukammal shuda',restore:'Bahal karein'}};
+var SEED=[{id:1,name:'Project (CS3014)',course:'CS3014',due:'2026-11-06',w:30,e:6,firm:false},{id:2,name:'Quiz 3',course:'MATH201',due:'2026-11-05',w:10,e:1.5,firm:true},{id:3,name:'Lab report',course:'PHY110',due:'2026-11-09',w:15,e:4,firm:true},{id:4,name:'Essay draft',course:'ENG102',due:'2026-11-12',w:20,e:5,firm:false},{id:5,name:'Reading response',course:'ENG102',due:'2026-11-10',w:5,e:1,firm:true},{id:6,name:'Assignment 4',course:'MATH201',due:'2026-11-16',w:10,e:3,firm:true}];
+var S=load()||{tasks:SEED,rule:'b',lang:'en',size:'m',hc:false,upd:'Today, 9:00 AM',nid:7,remOn:true,remTime:'09:00',remDay:''};
+var V={s:'tasks',from:'tasks',tab:'list',id:null,undo:null,open:false,menu:false,errs:null,form:{},act:null};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){S.upd='Today, '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function t(k){return (T[S.lang]&&T[S.lang][k])||T.en[k]||k}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dt(i){return new Date(i+'T12:00')}
+function fmt(i){var x=dt(i);return DN[x.getDay()]+' '+x.getDate()+' '+MN[x.getMonth()]}
+function iso(x){var m=x.getMonth()+1,d=x.getDate();return x.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d}
+function days(i){return Math.round((dt(i)-TODAY)/864e5)}
+function byId(id){return S.tasks.filter(function(x){return x.id===id})[0]}
+function changed(){return S.tasks.filter(function(x){return x.old&&!x.done})}
+function open(){return S.tasks.filter(function(x){return !x.done})}
+function clamp(v){return Math.max(0,Math.min(1,v))}
+// Balanced score: each factor scaled 0 to 1, equal weights. Urgency falls linearly over 14 days; weight and effort are scaled to the largest open task.
+function has(v){return v!=null&&v!==''&&!isNaN(v)}
+function ranked(){var o=open(),mw=Math.max.apply(0,o.map(function(x){return has(x.w)?x.w:0}))||1,me=Math.max.apply(0,o.map(function(x){return has(x.e)?x.e:0}))||1;
+ // A blank weight or time estimate is left out of the score instead of being guessed (D5B rec 1).
+ o.forEach(function(x){x._u=clamp(1-days(x.due)/14);x._w=has(x.w)?x.w/mw:null;x._e=has(x.e)?x.e/me:null;var f=[x._u,x._w,x._e].filter(function(v){return v!==null});x._s=f.reduce(function(a,b){return a+b},0)/f.length});
+ var r=S.rule,g=function(v){return v===null?-1:v},k={b:function(x){return x._s},d:function(x){return x._u},w:function(x){return g(x._w)},e:function(x){return g(x._e)}}[r];
+ return o.sort(function(p,q){return (k(q)-k(p))||(q._s-p._s)})}
+function when(x){var n=days(x.due);return n<0?'Overdue':n===0?'Today':n===1?'Tomorrow':'In '+n+' days'}
+function scoreText(x){var f=function(v){return v===null?'not set':v.toFixed(2)};return 'Balanced score '+f(x._s)+' out of 1: deadline '+f(x._u)+', grade weight '+f(x._w)+', effort '+f(x._e)+'. Each factor is scaled 0 to 1 and the available ones are averaged.'}
+function why(x){var due='due '+when(x).toLowerCase(),wt=has(x.w)?'worth '+x.w+'% of your grade':'',ef=has(x.e)?'about '+x.e+' hours of work':'';
+ if(S.rule!=='b')return {d:'Nearest deadline among your open tasks: ',w:'Highest grade weight among your open tasks: ',e:'Most effort among your open tasks: '}[S.rule]+[due,wt,ef].filter(Boolean).join(', ')+'.';
+ var c=[[x._u,due],[x._w,wt],[x._e,ef]].filter(function(q){return q[0]!==null&&q[1]}).sort(function(a,b){return b[0]-a[0]}).slice(0,2).map(function(q){return q[1]});
+ if(days(x.due)<=2&&c.indexOf(due)<0)c=[due,c[0]].filter(Boolean);
+ return 'Why this is first: '+c.join(' and ')+'.'}
+function whyBox(x){return '<details class="sc"><summary>Show the score</summary><p class="m">'+esc(scoreText(x))+'</p></details>'}
+function toast(m,act){var el=document.getElementById('toast');clearTimeout(V.tt);el.innerHTML='<span>'+esc(m)+'</span>'+(act?'<button data-a="tact">'+act.l+'</button>':'');V.act=act&&act.f;if(act)el.innerHTML+='<button data-a="tx" aria-label="Dismiss message">✕</button>';else V.tt=setTimeout(function(){el.innerHTML='';V.act=null},6000)}
+function pill(x){return '<span class="pill'+(days(x.due)<=2?' hot':'')+'">'+t('due')+' '+fmt(x.due)+' · '+when(x)+'</span>'}
+function mts(x){return '<div class="mts"><div class="mt">'+(has(x.w)?t('worth')+' '+x.w+'%<span class="bar" aria-hidden="true"><i style="width:'+Math.min(100,x.w*2.5)+'%"></i></span>':'Grade weight not set')+'</div><div class="mt">'+(has(x.e)?t('about')+' '+x.e+' '+t('h')+'<span class="bar" aria-hidden="true"><i style="width:'+Math.min(100,x.e*12)+'%"></i></span>':'Time estimate not set')+'</div></div>'}
+function ftag(x){return x.firm?'<span class="tag f">■ '+t('firm')+'</span>':'<span class="tag v">◆ '+t('move')+'</span>'}
+function row(x,rk){return '<div class="card task click'+(x.old?' ch':'')+'">'+(rk?'<span class="rk" aria-hidden="true">'+rk+'</span>':'')+'<div class="tb"><button class="nm" data-a="open" data-id="'+x.id+'">'+esc(x.name)+'</button><div class="chips"><span class="tag">'+esc(x.course)+'</span>'+pill(x)+ftag(x)+(x.old?'<span class="tag v">Date changed</span>':'')+(x.file?'<span class="tag">📎 '+esc(x.file)+'</span>':'')+(!has(x.w)||!has(x.e)?'<span class="tag v">Add details</span>':'')+'</div>'+mts(x)+(rk?'<div class="m">'+esc(why(x))+'</div>'+whyBox(x):'')+'</div><div class="acts"><button class="ck" data-a="open" data-id="'+x.id+'" aria-label="Edit '+esc(x.name)+'">'+t('edit')+'</button></div><button class="ck" data-a="done" data-id="'+x.id+'" aria-label="Mark '+esc(x.name)+' as done">'+t('done')+'</button></div>'}
+function remDue(){if(!S.remOn||S.remDay===iso(new Date()))return false;var n=new Date(),p=S.remTime.split(':');return n.getHours()*60+n.getMinutes()>=(+p[0])*60+(+p[1])||V.force}
+function Tasks(){var r=ranked(),h='',hrs=0,cf='';
+ r.forEach(function(x){if(days(x.due)<=7)hrs+=has(x.e)?+x.e:0});var nd=r.slice().sort(function(a,b){return a.due<b.due?-1:1})[0],c=changed();
+ h+='<p class="m" style="margin:0">Wed 4 Nov 2026 (demo date)</p><div class="stats"><div class="m">'+t('open')+'<b>'+r.length+'</b></div><div class="m">'+t('week')+'<b>'+hrs+'</b></div><div class="m">'+t('nd')+'<b>'+(nd?fmt(nd.due):'None')+'</b></div></div>';
+ if(remDue())h+='<div class="ban" role="region" aria-label="Daily reminder"><span><strong>Daily check:</strong> look at GCR for anything new, and add it as a task.</span><span><button class="p" data-a="add">'+t('add')+'</button> <button data-a="remok">Nothing new today</button></span></div>';
+ if(c.length)h+='<div class="ban"><span><strong>'+c.length+' deadline'+(c.length>1?'s':'')+' changed.</strong> Your plan has not been edited yet.</span><button data-a="review">'+t('review')+'</button></div>';
+ if(r.length)h+='<section class="hero" aria-label="'+t('next')+'"><div style="opacity:.85">'+t('next')+'</div><div class="hd">'+esc(r[0].name)+'</div>'+pill(r[0])+mts(r[0])+'<div>'+esc(why(r[0]))+'</div>'+whyBox(r[0])+'<button data-a="done" data-id="'+r[0].id+'">Mark as done</button></section>';
+ else{for(var i=0;i<22;i++)cf+='<i style="--x:'+(i*4.5+2)+'%;--d:-'+((i*37)%30)/10+'s"></i>';
+  h+='<section class="party" aria-label="All done"><div class="cf" aria-hidden="true">'+cf+'</div><div class="big" aria-hidden="true">🎉</div><div class="hd">No more work for now</div><p>Every task is done. Enjoy the break, and add a task when something new comes up.</p><button class="p" data-a="add">'+t('add')+'</button></section>'}
+ var mi=[['b','bal'],['d','rd'],['w','rw'],['e','re']],cur=mi.filter(function(q){return q[0]===S.rule})[0][1];
+ h+='<div class="bar2"><div class="seg" role="tablist" aria-label="View">'+[['list','list'],['course','course']].map(function(q,i){var s=V.tab===q[0];return '<button role="tab" id="tab-'+q[0]+'" aria-selected="'+s+'" aria-posinset="'+(i+1)+'" aria-setsize="2" aria-controls="panel" tabindex="'+(s?0:-1)+'" data-a="tab" data-v="'+q[0]+'">'+t(q[1])+'</button>'}).join('')+'</div>'
+  +'<div class="dd"><button id="pb" aria-haspopup="menu" aria-expanded="'+V.menu+'" data-a="menu">'+t('prio')+': '+t(cur)+' ▾</button>'+(V.menu?'<div class="menu" role="menu" aria-label="'+t('prio')+'">'+mi.map(function(q){return '<button role="menuitemradio" aria-checked="'+(S.rule===q[0])+'" data-a="rule" data-v="'+q[0]+'">'+t(q[1])+'</button>'}).join('')+'</div>':'')+'</div></div>';
+ h+='<div role="tabpanel" id="panel" aria-labelledby="tab-'+V.tab+'"><p class="m">'+t('upd')+': '+esc(S.upd)+'</p>';
+ if(V.tab==='list')h+=r.map(function(x,i){return row(x,i+1)}).join('');
+ else{var cs={};r.forEach(function(x){(cs[x.course]=cs[x.course]||[]).push(x)});Object.keys(cs).sort().forEach(function(k){h+='<h2>'+esc(k)+'</h2>'+cs[k].map(function(x){return row(x)}).join('')})}
+ h+='</div><div class="demo"><strong>Demo control (simulated)</strong><p class="m">Pretends the teacher moved the Project deadline one week later.</p><button data-a="demo">Move Project deadline +7 days</button></div>';
+ return[t('tasks'),h]}
+function Right(){var d=S.tasks.filter(function(x){return x.done}).sort(function(a,b){return b.doneAt-a.doneAt});
+ return '<div class="card" style="margin-top:0"><h2 style="margin-top:0">'+t('comp')+' ('+d.length+')</h2>'+(d.length?d.map(function(x){return '<div class="dnr"><span><strong>'+esc(x.name)+'</strong><span class="m">'+esc(x.course)+' · '+new Date(x.doneAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'</span></span><button data-a="restore" data-id="'+x.id+'" aria-label="Restore '+esc(x.name)+'">'+t('restore')+'</button></div>'}).join(''):'<p class="m">Finished tasks move here when you mark them done.</p>')+'</div>'}
+function Review(){var c=changed(),u=open().filter(function(x){return !x.old}),h='';
+ if(!c.length)return[t('review'),'<div class="card">Nothing to review. Your plan is up to date.</div>'];
+ c.forEach(function(x){h+='<div class="card f2"><h2 style="margin:0">'+esc(x.name)+'</h2><div class="ba"><div><span class="m">Before</span><br>Due '+fmt(x.old)+'</div><div class="a"><span style="opacity:.85">After</span><br>Due '+fmt(x.due)+'</div></div><div class="m">Moved '+Math.abs(days(x.due)-days(x.old))+' days. Nothing changes until you accept.</div></div>'});
+ c.forEach(function(x){var nr=open().filter(function(q){return q.id!==x.id&&!q.old&&Math.abs(days(q.due)-days(x.due))<=3});
+  if(nr.length)h+='<div class="ban" role="note"><span><strong>Heads up:</strong> '+nr.map(function(q){var d=days(q.due)-days(x.due);return esc(q.name)+' is due '+fmt(q.due)+(d===0?' (the same day as the new date)':' ('+Math.abs(d)+' day'+(Math.abs(d)===1?'':'s')+(d<0?' before':' after')+' the new date)')}).join('; ')+'.</span></div>';
+  else h+='<p class="m">No other task is due within 3 days of the new date for '+esc(x.name)+'.</p>'});
+ h+='<div class="f2"><button class="p full" data-a="accept">'+t('accept')+'</button><p class="m">Accept new date applies the teacher\'s new date. Keep old date ignores it and keeps your plan as it was.</p><div class="btns"><button data-a="undochg">'+t('undoc')+'</button><button data-a="editfirst">'+t('edit')+'</button></div><button class="q" aria-expanded="'+V.open+'" data-a="unch">Show the '+u.length+' unchanged tasks</button></div>';
+ if(V.open)h+=u.map(function(x){return row(x)}).join('');return[t('review'),h]}
+function fld(id,l,v,p,type,k){var e=V.errs&&V.errs[k];return '<div><label for="'+id+'">'+l+'</label><input type="'+(type||'text')+'" id="'+id+'" value="'+esc(v==null?'':v)+'"'+(p?' placeholder="'+p+'"':'')+(e?' aria-invalid="true" aria-describedby="e-'+id+'"':'')+'>'+(e?'<p class="fe" id="e-'+id+'">'+e+'</p>':'')+'</div>'}
+function summ(){return V.errs?'<div class="err f2" role="alert"><h2>✕ Fix these before saving</h2>'+Object.keys(V.errs).map(function(k){return V.errs[k]}).join(' ')+'</div>':''}
+function Form(x){var f=x?{n:x.name,d:x.due,w:x.w,e:x.e,c:x.course}:V.form,fi=V.form.file||(x&&x.file)||'';
+ return summ()+'<div class="card f2">'+fld('n',t('name'),f.n,'e.g. Chapter 4 quiz','text','n')+fld('c','Course','' +(f.c||''),'e.g. MATH201','text','c')+'<div class="row">'+fld('d','Due date (required)',f.d,'','date','d')+fld('w',t('weight')+' (optional)',f.w,'e.g. 15, or leave blank','text','w')+fld('e',t('effort')+' (optional)',f.e,'e.g. 3, or leave blank','text','e')+'</div>'
+ +'<label for="f">Upload file from the GCR post (optional)</label><input type="file" id="f" data-ch="file">'+(fi?'<p class="m">Attached: '+esc(fi)+'</p>':'')
+ +(x?'<fieldset><legend>How firm is this date?</legend><label class="o"><input type="radio" name="fm" value="1"'+(x.firm?' checked':'')+'> '+t('firm')+'</label><label class="o"><input type="radio" name="fm" value="0"'+(x.firm?'':' checked')+'> '+t('move')+'</label></fieldset>':'')+'</div>'}
+function Details(){var x=byId(V.id);if(!x)return Tasks();return[t('details'),(V.cd?'<div class="err f2" role="alertdialog" aria-labelledby="cdt"><h2 id="cdt">Delete “'+esc(x.name)+'”?</h2><p>This removes the task from your plan. You can undo it from the message that follows, until you dismiss it.</p><div class="btns"><button class="p" id="keep" data-a="delno">Keep task</button><button data-a="delyes">Delete task</button></div></div>':'')+Form(x)+'<div class="f2 btns"><button class="p" data-a="savedet">'+t('save')+'</button><button data-a="cancel">'+t('cancel')+'</button><button data-a="del">'+t('del')+'</button></div>']}
+function Add(){return[t('add'),Form(null)+'<div class="f2 btns"><button class="p" data-a="addman">'+t('add')+'</button><button data-a="cancel">'+t('cancel')+'</button></div>']}
+function Settings(){function rad(n,v,l){return '<label class="o"><input type="radio" name="'+n+'" value="'+v+'" data-ch="'+n+'"'+(S[n]===v?' checked':'')+'> '+l+'</label>'}
+ return[t('settings'),'<div class="f2"><fieldset><legend>'+t('lang')+'</legend>'+rad('lang','en','English')+rad('lang','ur','اردو (Urdu)')+rad('lang','rm','Roman Urdu')+'</fieldset><fieldset><legend>'+t('size')+'</legend>'+rad('size','s','Small')+rad('size','m','Medium')+rad('size','l','Large')+'</fieldset>'
+ +'<div class="card sw"><span id="hcl"><strong>'+t('hc')+'</strong></span><button role="switch" aria-checked="'+S.hc+'" aria-labelledby="hcl" data-a="hc">'+(S.hc?'On':'Off')+'</button></div>'
+ +'<div class="card"><div class="sw"><span id="rl"><strong>Daily GCR reminder</strong></span><button role="switch" aria-checked="'+S.remOn+'" aria-labelledby="rl" data-a="rem">'+(S.remOn?'On':'Off')+'</button></div><label for="rt">Remind me at</label><input type="time" id="rt" value="'+S.remTime+'" data-ch="remTime"><div class="btns"><button data-a="notif">Allow browser notifications</button><button data-a="remnow">Show reminder now</button></div><p class="m">The reminder appears when you open the app after this time. Browser notifications only fire while the app is open in a tab.</p></div></div>']}
+var SCR={tasks:Tasks,review:Review,details:Details,add:Add,settings:Settings};
+function render(keep){var o=SCR[V.s](),nv=V.s==='details'?'tasks':V.s,c=changed().length;
+ document.documentElement.lang={en:'en',ur:'ur',rm:'ur-Latn'}[S.lang];document.getElementById('app').dir=S.lang==='ur'?'rtl':'ltr';document.body.className=(S.hc?'hc ':'')+S.size;
+ var nb=function(v,l,x){return '<button class="'+(v==='add'?'p':'')+'" data-a="nav" data-v="'+v+'"'+(nv===v?' aria-current="page"':'')+'>'+l+(x||'')+'</button>'};
+ document.getElementById('nav').innerHTML='<div class="brand"><b aria-hidden="true">N</b>Next-Up</div>'+nb('tasks',t('tasks'))+nb('add','+ '+t('add'))+nb('review',t('review'),c?'<span class="bdg">'+c+'</span>':'')+nb('settings',t('settings'));
+ var wide=V.s!=='tasks',m=document.getElementById('main');m.className='main'+(wide?' wide':'');
+ m.innerHTML='<h1 id="h1" tabindex="-1">'+o[0]+'</h1>'+o[1];
+ var r=document.getElementById('right');r.hidden=wide;r.innerHTML=wide?'':Right();
+ var f=typeof keep==='number'?(function(){var l=document.querySelectorAll('.task .nm');return l[Math.min(keep,l.length-1)]})():keep&&document.querySelector(keep);(f||document.getElementById('h1')).focus({preventScroll:!!f})}
+function go(s,from){V.cd=false;if(from)V.from=from;V.s=s;V.errs=null;V.menu=false;if(s!=='add'&&s!=='details')V.form={};window.scrollTo(0,0);render()}
+function field(id){var e=document.getElementById(id);return e?e.value.trim():''}
+function read(){return{n:field('n'),c:field('c'),d:field('d'),w:field('w'),e:field('e'),file:V.form.file}}
+function check(f){var er={},w=parseFloat(f.w),e=parseFloat(f.e);
+ if(!f.n)er.n='Enter a task name.';if(!f.d||isNaN(dt(f.d)))er.d='Choose a due date from the calendar, or fill in month, day and year.';
+ if(f.w!==''&&(isNaN(w)||w<0||w>100))er.w='Enter a grade weight from 0 to 100, or leave it blank.';if(f.e!==''&&(isNaN(e)||e<=0))er.e='Enter a time estimate in hours, more than 0, or leave it blank.';
+ return Object.keys(er).length?er:null}
+function finish(er,f){V.form=f;V.errs=er;render('[aria-invalid=true]')}
+document.addEventListener('click',function(ev){
+ if(V.menu&&!ev.target.closest('.dd')){V.menu=false;render()}
+ var b=ev.target.closest('[data-a]');if(!b){var cd=ev.target.closest('.task.click');if(cd&&!ev.target.closest('summary,details,a,input,label')){var nb2=cd.querySelector('.nm');if(nb2){V.id=+nb2.dataset.id;V.form={};go('details',V.s)}}return}var a=b.dataset.a,id=+b.dataset.id,x;
+ switch(a){
+ case'nav':if(b.dataset.v==='add')V.form={};go(b.dataset.v,'tasks');break;
+ case'cancel':go(V.from==='review'&&changed().length?'review':'tasks');break;
+ case'add':V.form={};go('add','tasks');break;
+ case'review':V.open=false;go('review','tasks');break;
+ case'open':V.id=id;V.form={};go('details',V.s);break;
+ case'tab':V.tab=b.dataset.v;render('#tab-'+V.tab);break;
+ case'menu':V.menu=!V.menu;render(V.menu?'[role=menuitemradio][aria-checked=true]':'#pb');break;
+ case'rule':S.rule=b.dataset.v;V.menu=false;save();render('#pb');break;
+ case'done':x=byId(id);var ix=Array.prototype.indexOf.call(document.querySelectorAll('.task .nm'),(b.closest('.task')||document).querySelector('.nm'));x.done=true;x.doneAt=Date.now();save();render(ix<0?0:ix);toast('“'+x.name+'” marked as done. Moved to Completed.',{l:t('undo'),f:function(){x.done=false;save();render()}});break;
+ case'restore':x=byId(id);x.done=false;save();render('#h1');toast('“'+x.name+'” moved back to your tasks.',{l:t('undo'),f:function(){x.done=true;x.doneAt=Date.now();save();render();toast('Restore undone. “'+x.name+'” is back in Completed.')}});break;
+ case'tact':if(V.act)V.act();document.getElementById('toast').innerHTML='';break;
+ case'demo':x=byId(1);if(x.done||x.old){toast(x.done?'Restore the Project first.':'Project deadline already moved. Review the change.');break}x.old=x.due;x.due=iso(new Date(dt(x.due).getTime()+7*864e5));save();render('[data-a=review]');toast('1 deadline changed. Your plan has not been edited yet.');break;
+ case'accept':var n=changed();V.undo=n.map(function(x){return{id:x.id,old:x.old}});n.forEach(function(x){x.old=null});save();go('tasks');toast('Plan updated. '+n.length+' task'+(n.length>1?'s':'')+' moved.',{l:t('undo'),f:function(){V.undo.forEach(function(u){var q=byId(u.id);q.old=null;q.due=u.old});save();render();toast('Change undone. Old dates restored.')}});break;
+ case'undochg':var kc=changed().map(function(x){return{id:x.id,old:x.old,due:x.due}});changed().forEach(function(x){x.due=x.old;x.old=null});save();go('tasks');toast('Kept your old dates.',{l:t('undo'),f:function(){kc.forEach(function(u){var q=byId(u.id);q.old=u.old;q.due=u.due});save();render();toast('New dates restored. Review them when you are ready.')}});break;
+ case'editfirst':V.id=changed()[0].id;V.form={};go('details','review');break;
+ case'unch':V.open=!V.open;render('[data-a=unch]');break;
+ case'hc':S.hc=!S.hc;save();render('[data-a=hc]');break;
+ case'rem':S.remOn=!S.remOn;save();render('[data-a=rem]');break;
+ case'remnow':V.force=true;S.remDay='';go('tasks');break;
+ case'remok':S.remDay=iso(new Date());V.force=false;save();render('#h1');toast('Great. We will remind you again tomorrow.');break;
+ case'notif':if(window.Notification)Notification.requestPermission().then(function(p){toast(p==='granted'?'Browser notifications are on.':'Notifications are blocked. The in-app reminder still works.')});else toast('This browser does not support notifications.');break;
+ case'del':V.cd=true;render('#keep');break;
+ case'delno':V.cd=false;render('[data-a=del]');break;
+ case'tx':document.getElementById('toast').innerHTML='';V.act=null;break;
+ case'delyes':V.cd=false;x=byId(V.id);S.tasks=S.tasks.filter(function(q){return q.id!==V.id});save();go('tasks');toast('Deleted “'+x.name+'”.',{l:t('undo'),f:function(){S.tasks.push(x);save();render();toast('“'+x.name+'” restored.')}});break;
+ case'savedet':x=byId(V.id);var f=read(),er=check(f);f.file=f.file||x.file;if(er){finish(er,f);break}
+  if(f.d!==x.due){if(!x.old)x.old=x.due;x.due=f.d;if(x.old===x.due)x.old=null}
+  x.name=f.n;x.course=f.c||x.course;x.w=f.w===''?null:+f.w;x.e=f.e===''?null:+f.e;x.file=f.file;var fm=document.querySelector('[name=fm]:checked');x.firm=fm&&fm.value==='1';save();go(V.from==='review'&&changed().length?'review':'tasks');toast('Saved “'+x.name+'”.');break;
+ case'addman':var g=read(),e2=check(g);if(e2){finish(e2,g);break}
+  S.tasks.push({id:S.nid++,name:g.n,course:g.c||'General',due:g.d,w:g.w===''?null:+g.w,e:g.e===''?null:+g.e,firm:false,file:g.file||''});save();V.form={};go('tasks');toast('Added “'+g.n+'”, due '+fmt(g.d)+'.'+(g.w===''||g.e===''?' Add the missing details later in Task details.':''));break}});
+document.addEventListener('change',function(ev){var c=ev.target.dataset.ch;if(!c)return;
+ if(c==='file'){V.form=read();V.form.file=ev.target.files[0]?ev.target.files[0].name:'';render('#f');return}
+ S[c]=ev.target.value;save();render(c==='remTime'?'#rt':'[name='+c+'][value='+ev.target.value+']')});
+document.addEventListener('keydown',function(ev){var tb=ev.target.closest&&ev.target.closest('[role=tab]');
+ if(tb&&(ev.key==='ArrowRight'||ev.key==='ArrowLeft')){V.tab=V.tab==='list'?'course':'list';render('#tab-'+V.tab)}
+ if(ev.key==='Escape'&&V.menu){V.menu=false;render('#pb')}});
+var notified='';setInterval(function(){if(remDue()&&notified!==iso(new Date())){notified=iso(new Date());toast('Time to check GCR for anything new.');try{if(window.Notification&&Notification.permission==='granted')new Notification('Next-Up',{body:'Check GCR and add anything new.'})}catch(e){}}},60000);
+render();
+})();
+</script>
+</body>
+</html>
