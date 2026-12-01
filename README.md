@@ -2,7 +2,7 @@
 
 **A student planner that tells you what to do next — and what changed when a deadline moves.**
 
-Built as the CS3014 *Applied HCI* course project (Team 14) at FAST-NUCES Islamabad, and evaluated with nine real students across two rounds of think-aloud testing.
+Built as the CS3014 *Applied HCI* course project (Team 14) at FAST-NUCES Islamabad. The D4 prototype was evaluated with nine real students across two rounds of think-aloud testing; **the build in this repository is the D6 submission, with the five fixes that testing produced already applied.**
 
 This repository is not a coding sample. It is a design case study: the problem framing, requirements, expert evaluation, user testing and the redesign that followed. The artefact itself is a single self-contained `index.html` with no build step and no backend.
 
@@ -120,7 +120,7 @@ Verbatim, anonymised:
 
 ## What changed (D5 → D6)
 
-Five recommendations, all implemented in the build in this repository:
+Five recommendations from the testing, all implemented in the submitted build:
 
 | Finding | Change in the current build |
 |:--|:--|
